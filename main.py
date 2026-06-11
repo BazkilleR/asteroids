@@ -43,16 +43,16 @@ def main():
         for thing in updatable:
             thing.update(dt)
 
-        for thing in asteroids:
-            if player.collides_with(thing):
+        for asteroid in asteroids:
+            if player.collides_with(asteroid):
                 log_event("player_hit")
                 print("Game over!")
                 sys.exit()
             
             for shot in shots:
-                if shot.collides_with(thing):
+                if shot.collides_with(asteroid):
                     log_event("asteroid_shot")
-                    thing.kill()
+                    asteroid.split()
                     shot.kill()
 
         for thing in drawable:
